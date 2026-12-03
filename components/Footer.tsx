@@ -1,3 +1,12 @@
+/*
+ * Name: Group 6 (Christian, Hajira, Sophia)
+ * Date: 2026-12-02
+ * Description: Footer component for the IMR movies portal. It takes no
+ * inputs. It displays the company name, tagline, address, email and phone,
+ * and calculates the current year for the copyright line. The output is a
+ * dark footer shown on every page through the root layout. It holds no state
+ * and does no data fetching.
+ */
 export default function Footer() {
   return (
     <footer className="bg-slate-900 text-slate-300">

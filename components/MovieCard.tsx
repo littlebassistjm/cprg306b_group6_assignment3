@@ -1,5 +1,5 @@
 /*
- * Name: Christian
+ * Name: Group 6 (Christian, Hajira, Sophia)
  * Date: 2026-12-02
  * Description: Card component that displays one movie in the IMR movies list.
  * Inputs are a movie object (id, title, actors, release year) and two
@@ -25,12 +25,14 @@ export default function MovieCard({ movie, onEdit, onDelete }: MovieCardProps) {
       <div>
         <h3 className="text-lg font-semibold text-slate-900">{movie.title}</h3>
         <p className="text-sm text-slate-600">
-          Actors: {movie.actors.join(", ")}
+          Actors:{" "}
+          {movie.actors.length > 0 ? movie.actors.join(", ") : "Not listed"}
         </p>
         <p className="text-sm text-slate-600">Released: {movie.release_year}</p>
       </div>
 
-      <div className="flex gap-2">
+      {/* Action buttons: handlers come from the parent */}
+      <div className="flex gap-2 shrink-0">
         <button
           type="button"
           onClick={onEdit}
