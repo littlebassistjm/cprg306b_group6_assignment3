@@ -4,3 +4,5 @@ export type Movie = {
   actors: string[];
   release_year: number;
 };
+
+export type MovieInput = Omit<Movie, "id">; // what the form produces
