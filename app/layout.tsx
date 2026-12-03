@@ -1,3 +1,14 @@
+/*
+ * Name: Group 6 (Christian, Hajira, Sophia)
+ * Date: 2026-12-02
+ * Description: Root layout for the IMR movies portal. Its input is the page
+ * content (children) supplied by Next.js for the current route. It wraps that
+ * content with the shared Navbar at the top and Footer at the bottom, using a
+ * flex column so the footer stays at the bottom of short pages. The output is
+ * the full HTML shell that every page renders inside. It also sets the site
+ * title and description metadata.
+ */
+
 import type { Metadata } from "next";
 import "./globals.css";
 import Navbar from "@/components/Navbar";

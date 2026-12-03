@@ -1,3 +1,12 @@
+/*
+ * Name: Group 6 (Christian, Hajira, Sophia)
+ * Date: 2026-12-02
+ * Description: Temporary sample data for the IMR movies portal. It takes no
+ * inputs. It exports an array of three Movie objects so the interface can be
+ * built and tested before the database is connected. The output is the
+ * mockMovies array used by the movies page. It is removed once Supabase
+ * provides the real data.
+ */
 import { Movie } from "@/types/movie";
 
 export const mockMovies: Movie[] = [
