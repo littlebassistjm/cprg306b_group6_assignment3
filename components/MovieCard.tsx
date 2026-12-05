@@ -14,11 +14,17 @@ import { Movie } from "@/types/movie";
 
 type MovieCardProps = {
   movie: Movie;
+  isAdmin: boolean;
   onEdit: () => void;
   onDelete: () => void;
 };
 
-export default function MovieCard({ movie, onEdit, onDelete }: MovieCardProps) {
+export default function MovieCard({
+  movie,
+  isAdmin,
+  onEdit,
+  onDelete,
+}: MovieCardProps) {
   return (
     <li className="flex items-start justify-between rounded-lg border bg-white p-4 shadow-sm">
       {/* Movie details */}
@@ -32,24 +38,26 @@ export default function MovieCard({ movie, onEdit, onDelete }: MovieCardProps) {
       </div>
 
       {/* Action buttons: handlers come from the parent */}
-      <div className="flex gap-2 shrink-0">
-        <button
-          type="button"
-          onClick={onEdit}
-          aria-label={`Edit ${movie.title}`}
-          className="rounded bg-blue-600 px-3 py-1 text-sm text-white"
-        >
-          Edit
-        </button>
-        <button
-          type="button"
-          onClick={onDelete}
-          aria-label={`Delete ${movie.title}`}
-          className="rounded bg-red-600 px-3 py-1 text-sm text-white"
-        >
-          Delete
-        </button>
-      </div>
+      {isAdmin && (
+        <div className="flex gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={onEdit}
+            aria-label={`Edit ${movie.title}`}
+            className="rounded bg-blue-600 px-3 py-1 text-sm text-white"
+          >
+            Edit
+          </button>
+          <button
+            type="button"
+            onClick={onDelete}
+            aria-label={`Delete ${movie.title}`}
+            className="rounded bg-red-600 px-3 py-1 text-sm text-white"
+          >
+            Delete
+          </button>
+        </div>
+      )}
     </li>
   );
 }

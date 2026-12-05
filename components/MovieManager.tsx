@@ -18,7 +18,13 @@ import MovieCard from "./MovieCard";
 import MovieForm from "./MovieForm";
 import Modal from "./Modal";
 
-export default function MovieManager({ movies }: { movies: Movie[] }) {
+export default function MovieManager({
+  movies,
+  isAdmin,
+}: {
+  movies: Movie[];
+  isAdmin: boolean;
+}) {
   const [adding, setAdding] = useState(false);
   const [editing, setEditing] = useState<Movie | null>(null);
   const [deleting, setDeleting] = useState<Movie | null>(null);
@@ -53,13 +59,15 @@ export default function MovieManager({ movies }: { movies: Movie[] }) {
     <section>
       <div className="mb-6 flex items-center justify-between">
         <h1 className="text-3xl font-bold">Movies</h1>
-        <button
-          onClick={() => setAdding(true)}
-          className="rounded bg-amber-500 px-4 py-2 font-medium"
-          type="button"
-        >
-          + Add Movie
-        </button>
+        {isAdmin && (
+          <button
+            onClick={() => setAdding(true)}
+            className="rounded bg-amber-500 px-4 py-2 font-medium"
+            type="button"
+          >
+            + Add Movie
+          </button>
+        )}
       </div>
 
       {saveError && (
@@ -77,6 +85,7 @@ export default function MovieManager({ movies }: { movies: Movie[] }) {
             <MovieCard
               key={m.id}
               movie={m}
+              isAdmin={isAdmin}
               onEdit={() => setEditing(m)}
               onDelete={() => setDeleting(m)}
             />
@@ -84,12 +93,12 @@ export default function MovieManager({ movies }: { movies: Movie[] }) {
         </ul>
       )}
 
-      {adding && (
+      {isAdmin && adding && (
         <Modal>
           <MovieForm onSubmit={handleAdd} onCancel={() => setAdding(false)} />
         </Modal>
       )}
-      {editing && (
+      {isAdmin && editing && (
         <Modal>
           <MovieForm
             movie={editing}
@@ -98,7 +107,7 @@ export default function MovieManager({ movies }: { movies: Movie[] }) {
           />
         </Modal>
       )}
-      {deleting && (
+      {isAdmin && deleting && (
         <Modal>
           <h2 className="text-xl font-bold">Delete movie?</h2>
           <p className="my-4">
